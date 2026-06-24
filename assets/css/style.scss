@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;700&display=swap');
+
+:root {
+    --anim-duration: 18s;
+    --play-state:    running;
+    --span-angle:    12deg;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { font-size: 10px; }
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background: #1a1a1a;
+    color: #fff;
+    text-transform: uppercase;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    user-select: none;
+}
+
+// ── Scene ─────────────────────────────────────────────────────────────────────
+.box {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    // JS smoothly updates this via lerp RAF
+}
+
+.text-container {
+    position: relative;
+    width: 38em;
+    height: 8em;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(0deg);
+    transform-origin: center center;
+    animation: cylinder-spin var(--anim-duration) linear infinite;
+    animation-play-state: var(--play-state);
+
+    span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+        transform-style: preserve-3d;
+        transform: perspective(1000px) rotateX(calc(var(--i) * var(--span-angle))) translateZ(13em);
+
+        i {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 5em;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: .01em;
+            padding: 10px 0;
+            line-height: 1.1em;
+            // color and text-shadow set inline by JS per span
+        }
+    }
+}
+
+// ── Controls bar ──────────────────────────────────────────────────────────────
+.controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    cursor: default;
+}
+
+.controls__row {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 2rem;
+    flex-wrap: wrap;
+}
+
+.controls__brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    margin-right: 0.4rem;
+
+    a {
+        color: rgba(255, 255, 255, 0.35);
+        text-decoration: none;
+        font-size: 1rem;
+        text-transform: none;
+        letter-spacing: 0;
+        transition: color 0.2s;
+        &:hover { color: rgba(255, 255, 255, 0.7); }
+    }
+
+    strong {
+        color: #fff;
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: none;
+    }
+}
+
+.ctrl-group {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+
+    &--right {
+        margin-left: auto;
+        gap: 0.8rem;
+    }
+}
+
+.btn {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.65);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.11);
+        color: #fff;
+    }
+
+    &--primary {
+        border-color: rgba(255, 255, 255, 0.5);
+        color: #fff;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    }
+
+    &--active {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    &--icon {
+        padding: 0.5rem 0.8rem;
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+}
+
+.speed-btn--active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+// ── Text input ────────────────────────────────────────────────────────────────
+.text-input-wrap {
+    display: flex;
+    align-items: center;
+    cursor: text;
+}
+
+.text-input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 5px;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: inherit;
+    font-size: 1.2rem;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 0.48rem 0.8rem;
+    width: 22rem;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+
+    &::placeholder { color: rgba(255, 255, 255, 0.25); }
+    &:focus {
+        border-color: rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+    }
+}
+
+// ── Span count slider ─────────────────────────────────────────────────────────
+.slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.size-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 8rem;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 5px rgba(255,255,255,0.5);
+        cursor: pointer;
+    }
+
+    &::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
+        border: none;
+        cursor: pointer;
+    }
+}
+
+.slider-badge {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    min-width: 2.2rem;
+}
+
+// ── Help modal ────────────────────────────────────────────────────────────────
+.help-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    cursor: default;
+    animation: fade-in 0.15s ease;
+
+    &.hidden { display: none; }
+
+    &__box {
+        background: #181818;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 2.8rem 3.2rem 2.4rem;
+        min-width: 28rem;
+        position: relative;
+
+        h2 {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0.03em;
+            margin-bottom: 1.8rem;
+        }
+
+        table { border-collapse: collapse; width: 100%; }
+        tr + tr td { padding-top: 1rem; }
+        td {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.3rem;
+            padding-right: 2rem;
+            vertical-align: middle;
+            text-transform: none;
+            letter-spacing: 0;
+            &:first-child { white-space: nowrap; }
+        }
+    }
+
+    &__close {
+        position: absolute;
+        top: 1.2rem;
+        right: 1.2rem;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 1.6rem;
+        cursor: pointer;
+        line-height: 1;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        text-transform: none;
+        transition: color 0.15s;
+        &:hover { color: #fff; }
+    }
+}
+
+kbd {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 1.15rem;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0.1rem;
+    text-transform: none;
+}
+
+// ── Keyframes ─────────────────────────────────────────────────────────────────
+@keyframes cylinder-spin {
+    from { transform: perspective(1000px) rotateX(0deg); }
+    to   { transform: perspective(1000px) rotateX(-360deg); }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}

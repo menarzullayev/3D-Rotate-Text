@@ -1,0 +1,9 @@
+{
+    "name": "3d-rotate-text",
+    "type": "module",
+    "scripts": {
+        "scss":   "npx sass assets/css/style.scss assets/css/style.min.css --style=compressed --no-source-map",
+        "serve":  "npx serve . -p 8061",
+        "deploy": "npx wrangler pages deploy . --project-name=3d-rotate-text --branch=main"
+    }
+}
